@@ -6,15 +6,10 @@ import torch.distributed as dist
 import dataclasses
 from torch.utils.cpp_extension import load
 import moe_kernels
-# 🔥 动态加载 CUDA 扩展（每个 rank 都会加载，但只编译一次）
-'''
-moe_ext = load(
-    name="moe_kernels",
-    sources=["moe_kernels.cu"],
-    extra_cuda_cflags=["-O3"],
-    verbose=False  # 设为 True 可看编译日志
-)
-'''
+
+
+#os.environ.setdefault("MASTER_ADDR", "127.0.0.1")
+#os.environ.setdefault("MASTER_PORT", "29500")
 @dataclasses.dataclass
 class MoEConfig:
     num_experts: int

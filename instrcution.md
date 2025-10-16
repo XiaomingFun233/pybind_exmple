@@ -1,0 +1,1 @@
+srun --ntasks=1 --gres=gpu:4 --cpus-per-task=16 --mem=32G python test.py
